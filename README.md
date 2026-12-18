@@ -1,6 +1,6 @@
-# Hip Check: do corner markers see the ball and their man?
+# Hip Check: Do markers see the ball and their man from defending corners?
 
-**Analytics Cup 2.0, Football: Defensive Positioning.** SkillCorner open data, A-League 2024/25, two matches with body pose.
+**Skillcorner x PySport Analytics Cup, Football: Defensive Positioning.** SkillCorner open data, A-League 2024/25, two matches with body pose.
 
 ## Abstract
 
