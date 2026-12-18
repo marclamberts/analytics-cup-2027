@@ -6,6 +6,7 @@
 
 Run scripts/download_data.py first.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -43,8 +44,10 @@ def main() -> None:
     a = ap.parse_args()
 
     for mid in MATCH_IDS:
-        need = (ROOT / "data" / "pose" / f"{mid}.jsonl.zip",
-                ROOT / "data" / "matches" / str(mid) / f"{mid}_dynamic_events.csv")
+        need = (
+            ROOT / "data" / "pose" / f"{mid}.jsonl.zip",
+            ROOT / "data" / "matches" / str(mid) / f"{mid}_dynamic_events.csv",
+        )
         if not all(p.exists() for p in need):
             sys.exit("data/ is incomplete: run  python scripts/download_data.py  first")
     for d in ("data/derived", "results", "figures"):

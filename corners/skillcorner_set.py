@@ -1,8 +1,9 @@
 """Re-render every figure in the SkillCorner theme (skillcornerviz palette, type and axis anatomy) into
 figures/skillcorner/. The Fog originals in figures/ are untouched.
 
-python3 -I corners/skillcorner_set.py
+Usage:   python corners/skillcorner_set.py
 """
+
 import os
 import subprocess
 import sys

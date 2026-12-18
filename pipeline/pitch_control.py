@@ -17,6 +17,7 @@ phi between the player's chest and the direction to x,
 Players without a torso reading get D = 0, so beta = 0 or no pose gives back the standard model.
 All units: metres, seconds, degrees for facing.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -52,7 +53,7 @@ def control(xy, ball, att, dfn, beta=0.0, p=PARAMS):
     Ta = arrival_times(xy, att["pos"], att["vel"], att["face"], beta, p)
     Td = arrival_times(xy, dfn["pos"], dfn["vel"], dfn["face"], beta, p)
     k = np.pi / np.sqrt(3.0) / p["sigma"]
-    ca = np.zeros(len(xy))   # probability the attackers have taken control by time t
+    ca = np.zeros(len(xy))  # probability the attackers have taken control by time t
     cd = np.zeros(len(xy))
     for t in np.arange(0.0, p["horizon"], p["dt"]):
         tt = (t_ball + t)[:, None]

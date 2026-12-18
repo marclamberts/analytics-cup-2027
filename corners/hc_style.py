@@ -3,38 +3,46 @@
 Two themes with one interface: WA Fog (default, figures/) and SkillCorner (HIPCHECK_STYLE=skillcorner,
 figures/skillcorner/). Every figure script draws through this module, so the theme switch restyles all of them.
 """
+
 from __future__ import annotations
 
+import datetime
 import os
 import sys
 from pathlib import Path
 
 import matplotlib.patheffects as pe
 import numpy as np
-from PIL import Image
 from matplotlib.patches import Circle as _Circle
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "pipeline"))
 THEME = os.environ.get("HIPCHECK_STYLE", "fog").lower()
 if THEME == "skillcorner":
-    import sc_style as S  # noqa: E402,F401
+    import sc_style as S
 else:
-    import wa_style_fog as S  # noqa: E402,F401
+    import wa_style_fog as S
 
 LOGOS = HERE / "logos"
 OUT = HERE.parent / "figures" / ("skillcorner" if THEME == "skillcorner" else "")
 EYEBROW = "Hip Check 3.0  ·  Defending corners"
-SOURCE = ("Data: SkillCorner open data, A-League 2024/25 (tracking + body pose, 2 matches)  ·  "
-          "Analysis: Waltzing Analytics  ·  Marc Lamberts | Created on " + __import__("datetime").date.today().strftime("%d-%m-%Y"))
+SOURCE = (
+    "Data: SkillCorner open data, A-League 2024/25 (tracking + body pose, 2 matches)  ·  "
+    "Analysis: Waltzing Analytics  ·  Marc Lamberts | Created on " + datetime.date.today().strftime("%d-%m-%Y")
+)
 # attackers get their own colour in the SkillCorner theme (red there already means ball-watching)
 ATT, ATT_NAME, ACC_NAME = ("#4D5CFF", "Blue", "red") if THEME == "skillcorner" else (S.CORAL, "Coral", "coral")
-MID = "#F4F4F2" if THEME == "skillcorner" else "#F3F5F6"   # neutral middle of diverging maps
+MID = "#F4F4F2" if THEME == "skillcorner" else "#F3F5F6"  # neutral middle of diverging maps
 STEEL, GREEN = ("#008000", "#005C00") if THEME == "skillcorner" else ("#4C7A93", "#5E8C6A")
 # fixed series colours across the set
 REL_COL = {"open_side": STEEL, "blind_side": S.CORAL, "square": S.MUTED, "turned": S.MUTED2}
-REL_LAB = {"open_side": "Side-on, cut to the open side", "blind_side": "Side-on, cut to the blind side",
-           "square": "Square", "turned": "Turned away"}
+REL_LAB = {
+    "open_side": "Side-on, cut to the open side",
+    "blind_side": "Side-on, cut to the blind side",
+    "square": "Square",
+    "turned": "Turned away",
+}
 
 
 def bold(t, w=0.5, c=None):
@@ -61,13 +69,34 @@ def footer(fig, ax, fx, fy, figw, figh, source=SOURCE):
     if THEME == "skillcorner":
         return S.footer(fig, ax, fx, fy, source.replace("Data: SkillCorner open data", "Data: SkillCorner"))
     ax.plot([fx(0.5), 1 - fx(0.32)], [fy(0.50)] * 2, color=S.HAIR, linewidth=1, transform=ax.transAxes)
-    ax.text(fx(0.5), fy(0.30), source, transform=ax.transAxes, ha="left", va="center", fontsize=7.4,
-            color=S.MUTED, family=S.SANS)
+    ax.text(
+        fx(0.5),
+        fy(0.30),
+        source,
+        transform=ax.transAxes,
+        ha="left",
+        va="center",
+        fontsize=7.4,
+        color=S.MUTED,
+        family=S.SANS,
+    )
     right, yc = figw - 0.32, 0.30
     marks = [(LOGOS / "pysport.png", 0.30), (LOGOS / "skillcorner.png", 0.115)]
     if not all(f.exists() for f, _ in marks):
-        bold(ax.text(right / figw, yc / figh, "SKILLCORNER  ×  PYSPORT", transform=ax.transAxes, ha="right",
-                     va="center", fontsize=9, color=S.INK, family=S.SANS), 0.5)
+        bold(
+            ax.text(
+                right / figw,
+                yc / figh,
+                "SKILLCORNER  ×  PYSPORT",
+                transform=ax.transAxes,
+                ha="right",
+                va="center",
+                fontsize=9,
+                color=S.INK,
+                family=S.SANS,
+            ),
+            0.5,
+        )
         return
     x = right
     for i, (f, h) in enumerate(marks):
@@ -80,8 +109,17 @@ def footer(fig, ax, fx, fy, figw, figh, source=SOURCE):
         la.axis("off")
         x -= w
         if i == 0:
-            ax.text((x - 0.16) / figw, yc / figh, "×", transform=ax.transAxes, ha="center", va="center",
-                    fontsize=10, color=S.MUTED, family=S.SANS)
+            ax.text(
+                (x - 0.16) / figw,
+                yc / figh,
+                "×",
+                transform=ax.transAxes,
+                ha="center",
+                va="center",
+                fontsize=10,
+                color=S.MUTED,
+                family=S.SANS,
+            )
             x -= 0.32
 
 
@@ -89,8 +127,9 @@ def legend_row(ax, fx, fy, items, y=1.72):
     x = 0.5
     for lab, col in items:
         ax.add_patch(_Circle((fx(x + 0.06), 1 - fy(y)), fx(0.06), transform=ax.transAxes, color=col))
-        t = ax.text(fx(x + 0.2), 1 - fy(y), lab, transform=ax.transAxes, va="center", fontsize=9, color=S.INK,
-                    family=S.SANS)
+        t = ax.text(
+            fx(x + 0.2), 1 - fy(y), lab, transform=ax.transAxes, va="center", fontsize=9, color=S.INK, family=S.SANS
+        )
         x += 0.45 + 0.075 * len(lab)
     return t
 
@@ -114,7 +153,7 @@ def plot_axes(fig, left, bottom, width, height, grid="y"):
 
 
 def label(a, xlab=None, ylab=None):
-    if THEME == "skillcorner":                       # skillcornerviz axis labels: bold, TEXT_COLOR
+    if THEME == "skillcorner":  # skillcornerviz axis labels: bold, TEXT_COLOR
         for lab, f in ((xlab, a.set_xlabel), (ylab, a.set_ylabel)):
             if lab:
                 bold(f(lab, color=S.INK, fontsize=8.5, family=S.SANS, labelpad=8), 0.35)

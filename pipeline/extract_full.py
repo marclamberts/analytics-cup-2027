@@ -3,8 +3,10 @@
 Columns: pose_frame, period, player_id, x, y (midHip when pose, else tracking xy), torso_yaw (deg,
 NaN without pose), poss_group (home/away/None), poss_player, ball_x, ball_y.
 
-python3 -I pipeline/extract_full.py MATCH_ID -> data/derived/full_<id>.parquet
+Usage:   python pipeline/extract_full.py MATCH_ID
+Writes:  data/derived/full_<id>.parquet
 """
+
 from __future__ import annotations
 
 import json
@@ -17,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import pose_geometry as pg  # noqa: E402
+import pose_geometry as pg
 
 ROOT = Path(__file__).resolve().parents[1]
 POSE = ROOT / "data" / "pose"
@@ -28,8 +30,21 @@ MATCHES = ROOT / "data" / "matches"
 def run(mid: int) -> Path:
     m = json.loads((MATCHES / str(mid) / f"{mid}_match.json").read_text())
     gk = {p["id"] for p in m["players"] if p["player_role"]["acronym"] == "GK"}
-    cols = {k: [] for k in ("pose_frame", "period", "player_id", "x", "y", "torso_yaw", "poss_group", "poss_player",
-                            "ball_x", "ball_y")}
+    cols = {
+        k: []
+        for k in (
+            "pose_frame",
+            "period",
+            "player_id",
+            "x",
+            "y",
+            "torso_yaw",
+            "poss_group",
+            "poss_player",
+            "ball_x",
+            "ball_y",
+        )
+    }
     zf = zipfile.ZipFile(POSE / f"{mid}.jsonl.zip")
     t0 = time.time()
     with zf.open(zf.namelist()[0]) as fh:

@@ -10,6 +10,7 @@ Pose archives are checked against the SHA-256 published by Hugging Face.
   python scripts/download_data.py                    # everything
   python scripts/download_data.py --pose-from DIR    # link pose zips you already have instead of downloading
 """
+
 from __future__ import annotations
 
 import argparse

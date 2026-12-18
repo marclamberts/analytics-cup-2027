@@ -1,8 +1,10 @@
 """Glossary: every term used in the corner figures, cards and leaderboard, with two small diagrams
 (what is in view, and what goal-side means).
 
-python3 -I corners/08_glossary.py -> figures/08_glossary.png
+Usage:   python corners/08_glossary.py
+Writes:  figures/08_glossary.png
 """
+
 from __future__ import annotations
 
 import sys
@@ -14,18 +16,26 @@ from matplotlib.patches import Circle, Rectangle, Wedge
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import hc_style as H  # noqa: E402
-from hc_style import S  # noqa: E402
+import hc_style as H
+from hc_style import S
 
 W, HGT = 12.0, 8.4
-UP = HGT - 6.75                      # everything below the header moves up by this
+UP = HGT - 6.75  # everything below the header moves up by this
 TERMS = [
-    ("The strike", "The frame the corner is kicked: the first moment the ball leaves the corner area faster "
-                   "than 8 m/s. Every label is read at this frame."),
-    ("Chest direction", "The way his chest points, from body pose: at right angles to the line through his "
-                        "shoulders and hips. Drawn as a bar (shoulders) and an arrow (chest)."),
-    ("In view", "Within 90 degrees either side of where his chest points: the half of the pitch he can see "
-                "without turning."),
+    (
+        "The strike",
+        "The frame the corner is kicked: the first moment the ball leaves the corner area faster "
+        "than 8 m/s. Every label is read at this frame.",
+    ),
+    (
+        "Chest direction",
+        "The way his chest points, from body pose: at right angles to the line through his "
+        "shoulders and hips. Drawn as a bar (shoulders) and an arrow (chest).",
+    ),
+    (
+        "In view",
+        "Within 90 degrees either side of where his chest points: the half of the pitch he can see " "without turning.",
+    ),
     ("His man", "The attacker nearest to him at the strike, if one is within 6 m."),
     ("Marker", "An outfield defender who has a man at the strike. Goalkeepers are left out."),
     ("Sees ball and man", "Ball and his man are both in view."),
@@ -33,18 +43,32 @@ TERMS = [
     ("Man-watching", "His man in view, ball out of view."),
     ("Sees neither", "Neither ball nor man in view."),
     ("No attacker within 6 m", "Nobody to mark at the strike, so no label. Counted apart."),
-    ("Goal-side", "Nearer to the centre of the goal. His man is goal-side when he is more than 0.5 m nearer "
-                  "the goal centre than the defender is: the defender has lost the inside position."),
-    ("Goal-side within 1.5 s", "His man gets goal-side at any moment in the 1.5 s after the strike: the time "
-                               "a cross takes to arrive."),
+    (
+        "Goal-side",
+        "Nearer to the centre of the goal. His man is goal-side when he is more than 0.5 m nearer "
+        "the goal centre than the defender is: the defender has lost the inside position.",
+    ),
+    (
+        "Goal-side within 1.5 s",
+        "His man gets goal-side at any moment in the 1.5 s after the strike: the time " "a cross takes to arrive.",
+    ),
     ("Crossed / short", "Crossed: the ball is inside the penalty box within 1.5 s. Otherwise short."),
     ("Separation gain", "How much the gap between him and his man grows in the first second (metres)."),
-    ("Zone control", "Share of the zone from the six-yard box to the penalty spot that the defenders would "
-                     "reach first (pitch control)."),
-    ("Turn penalty", "Extra time a player needs to move toward a spot behind his chest. 74 ms, measured from "
-                     "open play in the two matches."),
-    ("Shrunk share", "Leaderboard only: his share pulled toward the all-marker average, as if he had 5 extra "
-                     "average readings, so a small sample cannot top the table by luck."),
+    (
+        "Zone control",
+        "Share of the zone from the six-yard box to the penalty spot that the defenders would "
+        "reach first (pitch control).",
+    ),
+    (
+        "Turn penalty",
+        "Extra time a player needs to move toward a spot behind his chest. 74 ms, measured from "
+        "open play in the two matches.",
+    ),
+    (
+        "Shrunk share",
+        "Leaderboard only: his share pulled toward the all-marker average, as if he had 5 extra "
+        "average readings, so a small sample cannot top the table by luck.",
+    ),
 ]
 
 
@@ -82,34 +106,72 @@ def diagram_goalside(fig):
     for p, col in ((d, H.STEEL), (m, H.ATT)):
         a.plot(*zip(p, g), color=col, linewidth=1.2, linestyle=(0, (3, 2)), zorder=3)
         a.add_patch(Circle(p, 0.26, facecolor=col, edgecolor=S.INK, linewidth=0.9, zorder=6))
-    a.text(-1.4, 0.35, f"defender\n{np.linalg.norm(d - g):.1f} m", ha="right", va="center", fontsize=7.8,
-           color=S.INK, family=S.SANS, linespacing=1.15)
-    a.text(1.4, 1.75, f"his man\n{np.linalg.norm(m - g):.1f} m", ha="left", va="center", fontsize=7.8,
-           color=S.INK, family=S.SANS, linespacing=1.15)
+    a.text(
+        -1.4,
+        0.35,
+        f"defender\n{np.linalg.norm(d - g):.1f} m",
+        ha="right",
+        va="center",
+        fontsize=7.8,
+        color=S.INK,
+        family=S.SANS,
+        linespacing=1.15,
+    )
+    a.text(
+        1.4,
+        1.75,
+        f"his man\n{np.linalg.norm(m - g):.1f} m",
+        ha="left",
+        va="center",
+        fontsize=7.8,
+        color=S.INK,
+        family=S.SANS,
+        linespacing=1.15,
+    )
     a.text(0.18, 3.55, "goal centre", fontsize=7.4, color=S.MUTED, family=S.SANS)
     return a
 
 
 def main():
-    fig, ax, fx, fy = H.page(W, HGT, "Glossary",
-                             "The words used in the Hip Check 3.0 figures, player cards and leaderboard")
+    fig, ax, fx, fy = H.page(
+        W, HGT, "Glossary", "The words used in the Hip Check 3.0 figures, player cards and leaderboard"
+    )
     diagram_view(fig)
     diagram_goalside(fig)
-    H.bold(ax.text(fx(0.75), fy(5.12 + UP), "IN VIEW", transform=ax.transAxes, fontsize=7.8, color=S.MUTED,
-                   family=S.SANS), 0.25)
-    H.bold(ax.text(fx(0.75), fy(2.68 + UP), "GOAL-SIDE: HIS MAN IS NEARER THE GOAL", transform=ax.transAxes,
-                   fontsize=7.8, color=S.MUTED, family=S.SANS), 0.25)
+    H.bold(
+        ax.text(fx(0.75), fy(5.12 + UP), "IN VIEW", transform=ax.transAxes, fontsize=7.8, color=S.MUTED, family=S.SANS),
+        0.25,
+    )
+    H.bold(
+        ax.text(
+            fx(0.75),
+            fy(2.68 + UP),
+            "GOAL-SIDE: HIS MAN IS NEARER THE GOAL",
+            transform=ax.transAxes,
+            fontsize=7.8,
+            color=S.MUTED,
+            family=S.SANS,
+        ),
+        0.25,
+    )
     cols, colw, top, line, gap = (4.35, 8.15), 56, 5.12 + UP, 0.158, 0.1
     split = 9
     for c, chunk in enumerate((TERMS[:split], TERMS[split:])):
         y = top
         for term, text in chunk:
-            H.bold(ax.text(fx(cols[c]), fy(y), term, transform=ax.transAxes, fontsize=8.8, color=S.INK,
-                           family=S.SANS, va="top"), 0.4)
+            H.bold(
+                ax.text(
+                    fx(cols[c]), fy(y), term, transform=ax.transAxes, fontsize=8.8, color=S.INK, family=S.SANS, va="top"
+                ),
+                0.4,
+            )
             y -= line + 0.02
-            for ln in textwrap.wrap(text.replace(" s", "\u00a0s").replace(" m", "\u00a0m").replace(" ms", "\u00a0ms"), colw):
-                ax.text(fx(cols[c]), fy(y), ln, transform=ax.transAxes, fontsize=8, color=S.INK, family=S.SANS,
-                        va="top")
+            for ln in textwrap.wrap(
+                text.replace(" s", "\u00a0s").replace(" m", "\u00a0m").replace(" ms", "\u00a0ms"), colw
+            ):
+                ax.text(
+                    fx(cols[c]), fy(y), ln, transform=ax.transAxes, fontsize=8, color=S.INK, family=S.SANS, va="top"
+                )
                 y -= line
             y -= gap
         print(f"column {c + 1} ends at y={y:.2f} in")

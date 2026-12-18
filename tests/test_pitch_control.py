@@ -2,6 +2,7 @@
 
 python -m unittest discover tests
 """
+
 import sys
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-from pitch_control import PARAMS, arrival_times, control, turn_share  # noqa: E402
+from pitch_control import PARAMS, arrival_times, control, turn_share
 
 
 def player(x, y, vx=0.0, vy=0.0, face=np.nan):
@@ -33,8 +34,8 @@ class ArrivalTimes(unittest.TestCase):
         p = player(0, 0, face=0.0)  # chest points along +x
         xy = np.array([[5.0, 0.0], [-5.0, 0.0]])
         t = arrival_times(xy, p["pos"], p["vel"], p["face"], beta=0.1)
-        self.assertAlmostEqual(t[0, 0], PARAMS["t_r"] + 1.0)           # straight ahead: no delay
-        self.assertAlmostEqual(t[1, 0] - t[0, 0], 0.1)                  # straight behind: full penalty
+        self.assertAlmostEqual(t[0, 0], PARAMS["t_r"] + 1.0)  # straight ahead: no delay
+        self.assertAlmostEqual(t[1, 0] - t[0, 0], 0.1)  # straight behind: full penalty
 
     def test_no_pose_means_no_penalty(self):
         p = player(0, 0)
@@ -66,7 +67,7 @@ class Control(unittest.TestCase):
     def test_turned_defender_loses_ground_behind_him(self):
         att = player(-6, 0)
         ahead = control(np.array([[0.0, 0.0]]), (0, 0), att, player(6, 0, face=180.0), beta=0.2)  # faces the spot
-        away = control(np.array([[0.0, 0.0]]), (0, 0), att, player(6, 0, face=0.0), beta=0.2)     # back to it
+        away = control(np.array([[0.0, 0.0]]), (0, 0), att, player(6, 0, face=0.0), beta=0.2)  # back to it
         self.assertGreater(away[0], ahead[0])
 
 

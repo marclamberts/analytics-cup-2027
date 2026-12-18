@@ -8,6 +8,7 @@ Conventions (checked on match 1925299):
   This agrees with nose-minus-neck in 99.9% of frames and with running
   direction (>5 m/s) in 97%.
 """
+
 from __future__ import annotations
 
 import numpy as np

@@ -2,7 +2,7 @@
 
 python -m unittest discover tests
 """
-import importlib.util
+
 import sys
 import unittest
 from pathlib import Path
@@ -10,16 +10,17 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "corners"))
 sys.path.insert(0, str(ROOT / "pipeline"))
-spec = importlib.util.spec_from_file_location("corners", ROOT / "corners" / "01_corners.py")
-C = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(C)
+from steps import load_step
 
-BALL = np.array([0.0, 10.0])          # ball straight "up" from a defender at the origin
+corners = load_step("01_corners.py")
+
+BALL = np.array([0.0, 10.0])  # ball straight "up" from a defender at the origin
 
 
 def lab(face, man):
-    return C.label(np.zeros(2), face, BALL, np.array([man], float))[0]
+    return corners.label(np.zeros(2), face, BALL, np.array([man], float))[0]
 
 
 class Labels(unittest.TestCase):
@@ -39,7 +40,7 @@ class Labels(unittest.TestCase):
         self.assertEqual(lab(90.0, [0.0, -8.0]), "free")
 
     def test_nearest_attacker_is_his_man(self):
-        r = C.label(np.zeros(2), 90.0, BALL, np.array([[0.0, -2.0], [0.0, 4.0]]))
+        r = corners.label(np.zeros(2), 90.0, BALL, np.array([[0.0, -2.0], [0.0, 4.0]]))
         self.assertEqual((r[0], r[4]), ("ball", 0))
 
     def test_ninety_degree_edge_counts_as_in_view(self):
