@@ -1,0 +1,17 @@
+# Data: SkillCorner open data is downloaded by scripts/download_data.py, never committed
+data/
+
+# Kept local only
+docs/VIDEO_SCRIPT.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Run checks
+results/check_*.png
+
+# macOS
+.DS_Store

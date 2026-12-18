@@ -1,4 +1,4 @@
-# Hip Check: Do markers see the ball and their man from defending corners?
+# Hip Check: Measuring marker orientation at corners with tracking and body pose
 
 **Skillcorner x PySport Analytics Cup, Football: Defensive Positioning.** SkillCorner open data, A-League 2024/25, two matches with body pose.
 
@@ -20,13 +20,13 @@ Hypotheses (ball-watching against seeing both):
 
 ## 2. Methods
 
-1. **Corners.** From SkillCorner's dynamic events; strike = first frame the ball leaves the corner area above 8 m/s. Crossed if it reaches the box within 1.5 s, else short.
+1. **Corners.** From dynamic events; strike = first frame the ball leaves the corner area above 8 m/s. Crossed if it reaches the box within 1.5 s, else short.
 2. **Chest direction.** Perpendicular to the shoulder plus hip line.
 3. **What each defender sees.** Outfield defenders in the box, with pose, at the strike. In view = within 90° of the chest. His man = nearest attacker within 6 m. Substitutes frozen in the tracking are dropped.
 4. **Outcomes.** Escape = goal-side: the man is at least 0.5 m nearer the goal centre than the defender. Separation gain: distance change over 1 s, adjusted for starting distance.
 5. **Inference.** 95% intervals from 4,000 resamples of whole corners (defenders at one corner are not independent).
 6. **Robustness.** H2 adjusted for distance, closeness to goal-side, delivery and team; 81 threshold settings (cone 70 to 110°, radius 4 to 8 m, margin 0.25 to 1 m, window 1 to 2 s); the chest-to-man angle as a number; within-corner label shuffles.
-7. **H4.** Time-to-intercept pitch control (Spearman, 2018; reaction 0.7 s, 5 m/s), where a player's start is delayed by β(1 − cos φ)/2, with φ the angle from chest to target. Outcome: defending control from the six-yard box to the penalty spot. β = 74 ms from 1,539 open-play cuts; swept 0 to 200 ms.
+7. **H4.** Time-to-intercept pitch control (Spearman, 2018; reaction 0.7 s, 5 m/s), with start delay β(1 − cos φ)/2, with φ the angle from chest to target. Outcome: defending control from the six-yard box to the penalty spot. β = 74 ms from 1,539 open-play cuts; swept 0 to 200 ms.
 8. **H5.** His man, followed over the 2 s before the strike: share of frames in view, and checks (3+ frames back in view); 68 markers have enough pose.
 
 ## 3. Results
@@ -69,7 +69,7 @@ Ball-watching is common and costly: the attacker escapes to the goal side, where
 Python 3.11 to 3.13; about 15 minutes after a 1.2 GB download.
 
 ```bash
-git clone https://github.com/marclamberts/hip-check-corners.git && cd hip-check-corners
+git clone https://github.com/marclamberts/analytics-cup-2027.git && cd analytics-cup-2027
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_data.py

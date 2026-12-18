@@ -1,0 +1,10 @@
+check,spec,estimate,lo,hi,n
+H5 model,"0 to 100% of the 2 s seeing his man: seen share, alone",-0.3497565856336391,-0.7135741065863371,0.0771727729935639,46
+H5 model,"0 to 100% of the 2 s seeing his man: seen share + distance, lead, delivery",-0.23170186314414604,-0.6695941039771071,0.1648494526963615,46
+H5 model,0 to 100% of the 2 s seeing his man: seen share + the same + ball-watching at the strike,-0.03821841362659596,-0.42296749751797874,0.36383469629095405,46
+H5 describe,both: mean share of the 2 s seeing his man,0.8876339028998603,,,24
+H5 describe,both: mean checks in the 2 s,0.2916666666666667,,,24
+H5 describe,ball: mean share of the 2 s seeing his man,0.33860805860805865,,,13
+H5 describe,ball: mean checks in the 2 s,0.07692307692307693,,,13
+H5 describe,"ball-watchers, checked within 1 s: his man gets goal-side",0.3333333333333333,,,6
+H5 describe,"ball-watchers, no check within 1 s: his man gets goal-side",0.5714285714285714,,,7
